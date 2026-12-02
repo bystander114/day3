@@ -72,12 +72,12 @@ git remote -v
 标签用于给配置项某一稳定状态打上不可变的标记，即形成一条基线：
 
 ```bash
-git tag -a v1.0 -m "配置管理实验基线 v1.0"
+git tag -a v1.2 -m "配置管理实验基线 v1.2（Liut-guanyj）"
 git tag
-git push origin v1.0
+git push origin v1.2
 ```
 
-`-a` 表示创建附注标签，会记录打标签人、时间与说明；轻量标签（不带 `-a`）只是一个提交引用，不适合作为基线标识。标签默认不随 `git push` 推送，需显式 `git push origin v1.0` 或 `git push --tags`。
+`-a` 表示创建附注标签，会记录打标签人、时间与说明；轻量标签（不带 `-a`）只是一个提交引用，不适合作为基线标识。标签默认不随 `git push` 推送，需显式 `git push origin v1.2` 或 `git push --tags`。
 
 ### 5.2 分支管理
 
@@ -109,7 +109,7 @@ git push origin --delete feature/doc-update
 
 | 操作 | 结果 |
 |---|---|
-| 创建标签 v1.0 | 已在 main 上创建附注标签并推送至远程 |
+| 创建标签 v1.2 | 已在 main 上创建附注标签并推送至远程（v1.0、v1.1 已被其他组员占用，故基线顺延为 v1.2） |
 | 创建分支 feature/doc-update | 基于 main，补充测试用例6、用例7 后提交 |
 | 合并至 main | 使用 `--no-ff` 生成合并提交，历史中可见分支分叉与汇合 |
 | 删除分支 | 本地与远程分支指针删除，提交历史完整保留 |
