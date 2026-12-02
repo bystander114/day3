@@ -67,4 +67,50 @@ git remote -v
 
 ## 任务5 标签管理和分支管理
 
-（本次执行的命令与结果见下方“执行记录”）
+### 5.1 标签管理（基线）
+
+标签用于给配置项某一稳定状态打上不可变的标记，即形成一条基线：
+
+```bash
+git tag -a v1.0 -m "配置管理实验基线 v1.0"
+git tag
+git push origin v1.0
+```
+
+`-a` 表示创建附注标签，会记录打标签人、时间与说明；轻量标签（不带 `-a`）只是一个提交引用，不适合作为基线标识。标签默认不随 `git push` 推送，需显式 `git push origin v1.0` 或 `git push --tags`。
+
+### 5.2 分支管理
+
+新需求在独立分支上开发，验证通过后再合并回 main，避免未完成的修改影响主线：
+
+```bash
+git switch -c feature/doc-update      # 从 main 创建并切换到功能分支
+# 修改 03-测试计划.md，补充用例6、用例7
+git commit -am "docs: 测试计划补充并发填报与汇总一致性用例"
+git push -u origin feature/doc-update
+```
+
+### 5.3 合并与清理
+
+```bash
+git switch main
+git merge --no-ff feature/doc-update -m "merge: 合并测试计划更新"
+git log --oneline --graph --all
+```
+
+`--no-ff` 强制生成合并提交，保留分支曾经存在的痕迹，便于日后追溯该批修改来自哪个分支。合并完成后分支即可删除，Git 只删除分支指针，提交对象仍保留在 main 的历史中：
+
+```bash
+git branch -d feature/doc-update
+git push origin --delete feature/doc-update
+```
+
+### 5.4 执行记录
+
+| 操作 | 结果 |
+|---|---|
+| 创建标签 v1.0 | 已在 main 上创建附注标签并推送至远程 |
+| 创建分支 feature/doc-update | 基于 main，补充测试用例6、用例7 后提交 |
+| 合并至 main | 使用 `--no-ff` 生成合并提交，历史中可见分支分叉与汇合 |
+| 删除分支 | 本地与远程分支指针删除，提交历史完整保留 |
+
