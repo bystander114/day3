@@ -114,3 +114,34 @@ git push origin --delete feature/doc-update
 | 合并至 main | 使用 `--no-ff` 生成合并提交，历史中可见分支分叉与汇合 |
 | 删除分支 | 本地与远程分支指针删除，提交历史完整保留 |
 
+### 5.5 并发修改冲突及解决
+
+实验过程中，同组成员 HWF 向 main 推送了“测试计划补充回归测试策略”，我本地也修改了同一文件 `03-测试计划.md`，推送时被拒绝：
+
+```
+! [rejected]  main -> main (fetch first)
+hint: Updates were rejected because the remote contains work that you do not have locally.
+```
+
+执行 `git pull --rebase origin main` 时，Git 在 `03-测试计划.md` 的末尾产生冲突标记：
+
+```
+<<<<<<< HEAD
+## 5. 回归测试策略
+- 每次合并前对登录、工作量录入、统计三个主流程做冒烟测试
+=======
+用例6 并发填报：……
+>>>>>>> 5bec9f0 (docs: 测试计划补充并发填报与汇总一致性用例)
+```
+
+处理方式：不采用“我的覆盖你的”或“你的覆盖我的”，而是**两边内容合并保留**——先保留我补充的用例6、用例7，再接入 HWF 的回归测试策略一节，然后：
+
+```bash
+git add 03-测试计划.md
+git rebase --continue
+git push origin main
+```
+
+结论：冲突本身不可怕，危险的是用 `git push -f` 强行覆盖他人提交——那会直接销毁别人的配置项。配置管理要求变更可追溯，所以必须人工合并、把双方的修改都保留下来。
+
+
